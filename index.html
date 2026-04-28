@@ -1,0 +1,192 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Starlight Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="hud">
+    <h1>Starlight Adventure</h1>
+    <p id="stage">Stage: Heart Hunt</p>
+    <div id="meta">
+      <p id="timer">Time: 08:00</p>
+      <p id="lives">Lives: 5</p>
+      <p id="checkpoint">Checkpoint: Start</p>
+    </div>
+    <p id="avatarLabel">Avatar: Cat</p>
+    <p class="controls">WASD | Space | E | R | M</p>
+  </div>
+
+  <div id="questBanner">
+    <p id="goal">Find the four heart shards to open the puzzle gate.</p>
+    <p id="count">Hearts: 0 / 4</p>
+    <p id="hint">Tip: Press E to interact with pads, keys, and the final gift.</p>
+  </div>
+
+  <div id="startScreen">
+    <div class="startCard">
+      <h2>Starlight Adventure</h2>
+      <p>Choose your hero and start the adventure.</p>
+
+      <label>Character</label>
+      <div id="characterPicker" aria-label="Choose character">
+        <button id="prevCharacter" type="button" aria-label="Previous character">&lt;</button>
+        <div>
+          <p id="selectedCharacter">Cat</p>
+          <span id="selectedCharacterHint">Balanced and nimble</span>
+        </div>
+        <button id="nextCharacter" type="button" aria-label="Next character">&gt;</button>
+      </div>
+      <select id="startSkinSelect" aria-label="Choose character at start" class="hidden">
+        <option value="cat">Cat</option>
+        <option value="bear">Bear</option>
+        <option value="axolotl">Axolotl</option>
+      </select>
+
+      <label>Accessory</label>
+      <div id="accessoryPicker" class="pickerRow" aria-label="Choose accessory">
+        <button id="prevAccessory" type="button" aria-label="Previous accessory">&lt;</button>
+        <div>
+          <p id="selectedAccessory">No Hat</p>
+          <span id="selectedAccessoryHint">Clean and classic</span>
+        </div>
+        <button id="nextAccessory" type="button" aria-label="Next accessory">&gt;</button>
+      </div>
+      <select id="startAccessorySelect" aria-label="Choose accessory at start" class="hidden">
+        <option value="none">No Hat</option>
+        <option value="starlight">Starlight Crown</option>
+        <option value="beanie">Cozy Beanie</option>
+        <option value="bow">Pink Bow</option>
+        <option value="tophat">Tiny Top Hat</option>
+      </select>
+
+      <div class="settingsBlock">
+        <button class="panelToggle" type="button" data-panel-toggle="startSettings">Settings</button>
+        <div id="startSettings" class="panelBody hidden">
+          <button class="settingsBack" type="button" data-panel-back="startSettings">Back to Hero</button>
+          <label class="rangeRow">Music
+            <input type="range" min="0" max="100" value="70" data-audio-setting="music" aria-label="Music volume">
+            <span data-audio-value="music">70%</span>
+          </label>
+          <label class="rangeRow">SFX
+            <input type="range" min="0" max="100" value="90" data-audio-setting="sfx" aria-label="SFX volume">
+            <span data-audio-value="sfx">90%</span>
+          </label>
+          <label class="toggleRow">
+            <input type="checkbox" data-audio-setting="mute">
+            <span>Mute all audio</span>
+          </label>
+        </div>
+      </div>
+
+      <button id="startGame">Start Adventure</button>
+      <p class="startControls">WASD / Arrows to move, Space to jump, E to interact, R to respawn, M for menu.</p>
+    </div>
+    <div id="heroPreviewPanel" aria-live="polite">
+      <span>Selected hero</span>
+      <strong id="previewHeroName">Cat</strong>
+      <p id="previewLoadout">No Hat equipped. Use A/D for hero and Q/E for accessories.</p>
+    </div>
+  </div>
+
+  <div id="touchControls" aria-label="Touch controls">
+    <div id="moveJoystick" class="joystick" aria-label="Move joystick" role="application">
+      <div id="joystickKnob" class="joystickKnob"></div>
+    </div>
+    <div class="touchActions" aria-label="Action buttons">
+      <button class="ctrl-btn action-btn" data-key=" " aria-label="Jump">
+        <span aria-hidden="true">&#9650;</span>
+      </button>
+      <button class="ctrl-btn action-btn primary" data-key="e" aria-label="Interact">
+        <span aria-hidden="true">&#10022;</span>
+      </button>
+    </div>
+  </div>
+  <button id="mobileMenuButton" class="mobileMenuButton hidden" type="button" aria-label="Open menu">
+    <span aria-hidden="true">&#9776;</span>
+  </button>
+
+  <div id="cutsceneText" class="hidden"></div>
+
+  <div id="gameMenu" class="hidden">
+    <div class="menuPanel">
+      <span class="menuBadge">Paused</span>
+      <h2>Starlight Adventure</h2>
+      <p class="menuSubtitle">Take a tiny breather, then jump back in.</p>
+      <div class="menuActions">
+        <button id="resumeGame" class="menuAction primaryAction">
+          <span class="menuIcon" aria-hidden="true">&#9654;</span>
+          <span><strong>Resume</strong><small>Keep playing</small></span>
+        </button>
+        <button id="respawnButton" class="menuAction">
+          <span class="menuIcon" aria-hidden="true">&#8635;</span>
+          <span><strong>Checkpoint</strong><small>Respawn safely</small></span>
+        </button>
+        <button id="restartGame" class="menuAction">
+          <span class="menuIcon" aria-hidden="true">&#10227;</span>
+          <span><strong>Restart</strong><small>Fresh run</small></span>
+        </button>
+        <button id="mainMenuButton" class="menuAction">
+          <span class="menuIcon" aria-hidden="true">&#8962;</span>
+          <span><strong>Main Menu</strong><small>Change hero</small></span>
+        </button>
+        <button class="panelToggle menuSettingsButton" type="button" data-panel-toggle="pauseSettings">
+          <span class="menuIcon" aria-hidden="true">&#9881;</span>
+          <span><strong>Settings</strong><small>Audio options</small></span>
+        </button>
+      </div>
+      <div id="pauseSettings" class="panelBody hidden">
+        <label class="rangeRow">Music
+          <input type="range" min="0" max="100" value="70" data-audio-setting="music" aria-label="Music volume">
+          <span data-audio-value="music">70%</span>
+        </label>
+        <label class="rangeRow">SFX
+          <input type="range" min="0" max="100" value="90" data-audio-setting="sfx" aria-label="SFX volume">
+          <span data-audio-value="sfx">90%</span>
+        </label>
+        <label class="toggleRow">
+          <input type="checkbox" data-audio-setting="mute">
+          <span>Mute all audio</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div id="finalMessage" class="hidden">
+    <h2>Happy Birthday, My Love</h2>
+    <p class="finalIntro">
+      You found every key. Now you can open gift yayyy:
+    </p>
+    <p class="loveLetter">
+      <strong>
+        Toto, you hold the key to my heart, and no one could ever replace that.<br><br>
+        I mean, how could I ever even replace the melody that keeps my heart beating? You're the moon that shines my world, and I'm so happy to live this moment and every moment along your side.<br><br>
+        Happy birthday to my sweet, precious, beautiful princess. You're 20 nowww!! Ente big girll!! You're 20?? No one has to know, bbg 😛😛.<br><br>
+        I love you beyond what anyone can imagine. And I'll always love you to infinity and beyond, and yes, I'll love you if you were a worm, an ant, a cookie (though I might eat u), and even if you didn't exist, because my love for you is beyond this world and I'll always love you to infinity and beyond. ❤️❤️
+      </strong>
+    </p>
+    <p id="runStats"></p>
+    <button id="playAgain">Play Again</button>
+  </div>
+
+  <div id="gameOverMessage" class="hidden">
+    <h2>Try Again, Hero Cat</h2>
+    <p id="gameOverReason">You ran out of lives.</p>
+    <button id="retryRun">Retry Run</button>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.164.1/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
